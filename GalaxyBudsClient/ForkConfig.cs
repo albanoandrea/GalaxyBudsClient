@@ -26,6 +26,12 @@ public static class ForkConfig
     public static readonly bool EventDrivenDataConsumer = true;
 
     /// <summary>
+    /// Windows: after Connect, check that the buds' microphone (HFP endpoint) came up, and ask the Bluetooth audio
+    /// driver to reconnect it if not (see Platform/ForkHandsFreeGuard.cs).
+    /// </summary>
+    public static readonly bool HandsFreeGuardEnabled = System.OperatingSystem.IsWindows();
+
+    /// <summary>
     /// Runtime state, not a switch: false while no window of the app is on screen. Only Android maintains it
     /// (ForkStartupProvider); there the foreground service keeps the process, and so the UI's view models, alive in the
     /// background. Periodic UI refreshes that talk to the buds (HomePageViewModel's 12 s poll) are skipped meanwhile.

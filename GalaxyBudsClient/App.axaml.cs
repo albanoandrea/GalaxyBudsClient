@@ -106,6 +106,7 @@ public class App : Application
         Dispatcher.UIThread.UnhandledException += OnDispatcherUnhandledException;
         /* Must subscribe before the initial connection attempt to catch its Connected event */
         MultipointPatcher.Init();
+        ForkHandsFreeGuard.Init();
 
         if (BluetoothImpl.HasValidDevice)
         {
